@@ -239,6 +239,41 @@ Tous les endpoints sont préfixés `/api/`.
 
 ---
 
+## Django Admin
+
+L'interface d'administration Django est accessible sur `/admin/`. Elle permet de gérer tous les modèles de l'application `registration` :
+
+- **LegalRepresentative** — Représentants légaux
+- **Pupil** — Élèves
+- **RegistrationSupervisor** — Gestionnaires des inscriptions
+- **RegistrationCampaign** — Campagnes d'inscription
+- **RegistrationFile** — Dossiers d'inscription
+- **PupilLegalRepresentative** — Association élève ↔ représentant légal
+
+### Lancer le serveur
+
+```bash
+# Docker
+docker compose exec backend python manage.py runserver
+
+# Local
+python manage.py runserver
+```
+
+### Tests
+
+```bash
+# Docker
+docker compose exec backend python manage.py test tests --settings=project.test_settings
+
+# Local
+python manage.py test tests --settings=project.test_settings
+```
+
+> **Note** : la variable `SECRET_KEY` doit être définie dans l'environnement. Exemple : `SECRET_KEY=test python manage.py ...`
+
+---
+
 ## Structure du projet
 
 ```
