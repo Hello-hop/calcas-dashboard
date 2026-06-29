@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/Users/Loup/Downloads/calcas-dashboard-main && echo \"=== docker-compose.yml ===\" && cat docker-compose.yml && echo \"\" && echo \"=== requirements.txt ===\" && cat requirements.txt && echo \"\" && echo \"=== STORAGES/DEFAULT_FILE_STORAGE in settings? ===\" && grep -n -i \"STORAGES\\\\|DEFAULT_FILE_STORAGE\\\\|FILE_STORAGE\" project/settings.py || echo \"\\(aucun\\)\")",
+      "Bash(mkdir -p /c/Users/Loup/Downloads/media-access-control-fix/files/rest_api /c/Users/Loup/Downloads/media-access-control-fix/files/project /c/Users/Loup/Downloads/media-access-control-fix/files/apps_js/calcas-dashboard)",
+      "Bash(cp /c/Users/Loup/Downloads/media-access-control-fix/_patchgen/rest_api/media.py /c/Users/Loup/Downloads/media-access-control-fix/_patchgen/rest_api/urls.py /c/Users/Loup/Downloads/media-access-control-fix/_patchgen/rest_api/serializers.py /c/Users/Loup/Downloads/media-access-control-fix/files/rest_api/)",
+      "Bash(cp /c/Users/Loup/Downloads/media-access-control-fix/_patchgen/project/urls.py /c/Users/Loup/Downloads/media-access-control-fix/files/project/)",
+      "Bash(cp /c/Users/Loup/Downloads/media-access-control-fix/_patchgen/apps_js/calcas-dashboard/nginx.conf /c/Users/Loup/Downloads/media-access-control-fix/files/apps_js/calcas-dashboard/)",
+      "Bash(rm -rf /c/Users/Loup/Downloads/media-access-control-fix/_patchgen)",
+      "Bash(ls \"C:/Users/Loup/\" | grep calcas)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
