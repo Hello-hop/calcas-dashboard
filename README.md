@@ -104,6 +104,8 @@ Le fichier `.env` (à créer depuis `.env.example`) est lu par `docker compose`.
 | `DEBUG` | Mode debug | `False` (prod) / `True` (dev) |
 | `ALLOWED_HOSTS` | Hôtes autorisés (virgule) | `mon-domaine.fr,www.mon-domaine.fr` |
 | `CSRF_TRUSTED_ORIGINS` | Origines CSRF (virgule) | `https://mon-domaine.fr` |
+| `SITE_URL` | URL publique de l'application (liens dans les e-mails) | `https://mon-domaine.fr` |
+| `USE_SQLITE` | Utiliser SQLite au lieu de PostgreSQL (dev uniquement) | `True` (dev) / `False` (prod) |
 | `EMAIL_BACKEND` | Backend d'envoi email | `django.core.mail.backends.smtp.EmailBackend` |
 | `DEFAULT_FROM_EMAIL` | Adresse expéditeur | `no-reply@mon-domaine.fr` |
 | `EMAIL_HOST` | Serveur SMTP | `smtp.mon-domaine.fr` |
@@ -236,6 +238,41 @@ Tous les endpoints sont préfixés `/api/`.
 | `POST` | `co-representative/` | Représentant légal | Associer un co-représentant à un enfant |
 | `GET` | `my-profile/` | Représentant légal | Mon profil |
 | `PATCH` | `my-profile/` | Représentant légal | Mettre à jour mon profil |
+
+---
+
+## Django Admin
+
+L'interface d'administration Django est accessible sur `/admin/`. Elle permet de gérer tous les modèles de l'application `registration` :
+
+- **LegalRepresentative** — Représentants légaux
+- **Pupil** — Élèves
+- **RegistrationSupervisor** — Gestionnaires des inscriptions
+- **RegistrationCampaign** — Campagnes d'inscription
+- **RegistrationFile** — Dossiers d'inscription
+- **PupilLegalRepresentative** — Association élève ↔ représentant légal
+
+### Lancer le serveur
+
+```bash
+# Docker
+docker compose exec backend python manage.py runserver
+
+# Local
+python manage.py runserver
+```
+
+### Tests
+
+```bash
+# Docker
+docker compose exec backend python manage.py test tests --settings=project.test_settings
+
+# Local
+python manage.py test tests --settings=project.test_settings
+```
+
+> **Note** : la variable `SECRET_KEY` doit être définie dans l'environnement. Exemple : `SECRET_KEY=test python manage.py ...`
 
 ---
 
