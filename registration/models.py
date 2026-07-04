@@ -60,6 +60,9 @@ class LegalRepresentative(models.Model):
         verbose_name = "Représentant légal"
         verbose_name_plural = "Représentants légaux"
 
+    def __str__(self):
+        return f'{ self.firstname } { self.lastname }'
+
 
 class Pupil(models.Model):
     firstname = models.CharField(max_length=100, verbose_name="Prénom")
@@ -87,6 +90,8 @@ class Pupil(models.Model):
         verbose_name = "Élève"
         verbose_name_plural = "Élèves"
 
+    def __str__(self):
+        return f'{ self.firstname } { self.lastname }'
 
 # Person in charge for managing registration campaigns
 class RegistrationSupervisor(models.Model):
@@ -99,6 +104,9 @@ class RegistrationSupervisor(models.Model):
         verbose_name = "Gestionnaire des inscriptions"
         verbose_name_plural = "Gestionnaires des inscriptions"
 
+    def __str__(self):
+        return f'{ self.firstname } { self.lastname }'
+
 
 class RegistrationCampaign(models.Model):
     year = models.DateField(verbose_name="Année scolaire", null=False, blank=False)
@@ -108,6 +116,8 @@ class RegistrationCampaign(models.Model):
         verbose_name = "Année scolaire"
         verbose_name_plural = "Années scolaires"
 
+    def __str__(self):
+        return f'Rentrée { self.year }'
 
 class RegistrationFile(models.Model):
     campaign = models.ForeignKey(RegistrationCampaign, verbose_name="Campaign", on_delete=models.CASCADE)
