@@ -104,6 +104,8 @@ Le fichier `.env` (à créer depuis `.env.example`) est lu par `docker compose`.
 | `DEBUG` | Mode debug | `False` (prod) / `True` (dev) |
 | `ALLOWED_HOSTS` | Hôtes autorisés (virgule) | `mon-domaine.fr,www.mon-domaine.fr` |
 | `CSRF_TRUSTED_ORIGINS` | Origines CSRF (virgule) | `https://mon-domaine.fr` |
+| `SITE_URL` | URL publique de l'application (liens dans les e-mails) | `https://mon-domaine.fr` |
+| `USE_SQLITE` | Utiliser SQLite au lieu de PostgreSQL (dev uniquement) | `True` (dev) / `False` (prod) |
 | `EMAIL_BACKEND` | Backend d'envoi email | `django.core.mail.backends.smtp.EmailBackend` |
 | `DEFAULT_FROM_EMAIL` | Adresse expéditeur | `no-reply@mon-domaine.fr` |
 | `EMAIL_HOST` | Serveur SMTP | `smtp.mon-domaine.fr` |
