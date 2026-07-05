@@ -64,7 +64,7 @@ class LegalRepresentative(models.Model):
 class Pupil(models.Model):
     firstname = models.CharField(max_length=100, verbose_name="Prénom")
     lastname = models.CharField(max_length=100, verbose_name="Nom")
-    birth_date = models.DateField(verbose_name="Date de naissance")
+    birth_date = models.DateField(verbose_name="Date de naissance", null=True, blank=True)
     birth_place = models.CharField(max_length=200, verbose_name="Lieu de naissance", null=True, blank=True)
     postal_code = models.CharField(max_length=10, verbose_name="Code postal", null=True, blank=True)
     nationality = models.CharField(max_length=100, verbose_name="Nationalité", null=True, blank=True)
@@ -87,7 +87,6 @@ class Pupil(models.Model):
         verbose_name = "Élève"
         verbose_name_plural = "Élèves"
 
-
 # Person in charge for managing registration campaigns
 class RegistrationSupervisor(models.Model):
     user = models.OneToOneField(User, verbose_name="User", on_delete=models.CASCADE)
@@ -107,7 +106,6 @@ class RegistrationCampaign(models.Model):
         app_label = "registration"
         verbose_name = "Année scolaire"
         verbose_name_plural = "Années scolaires"
-
 
 class RegistrationFile(models.Model):
     campaign = models.ForeignKey(RegistrationCampaign, verbose_name="Campaign", on_delete=models.CASCADE)
