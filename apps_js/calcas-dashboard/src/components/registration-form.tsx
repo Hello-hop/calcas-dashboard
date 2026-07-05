@@ -316,7 +316,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                         name="birth_place"
                                         render={({ field }) => (
                                             <TextField
-                                                label="Lieu de naissance"
+                                                label="Lieu de naissance (Obligatoire)"
                                                 fullWidth
                                                 {...field}
                                             />
@@ -341,7 +341,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                         name="nationality"
                                         render={({ field }) => (
                                             <TextField
-                                                label="Nationalité"
+                                                label="Nationalité (Obligatoire)"
                                                 fullWidth
                                                 {...field}
                                             />
@@ -354,7 +354,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                     name="address"
                                     render={({ field }) => (
                                         <TextField
-                                            label="Adresse (adreiça)"
+                                            label="Adresse (adreiça) (Obligatoire)"
                                             multiline
                                             minRows={2}
                                             fullWidth
@@ -419,7 +419,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                     name="family_situation"
                                     render={({ field }) => (
                                         <FormControl>
-                                            <FormLabel>Situation des parents</FormLabel>
+                                            <FormLabel>Situation des parents (Obligatoire)</FormLabel>
                                             <RadioGroup {...field} value={field.value ?? ""}>
                                                 <FormControlLabel
                                                     value="married_or_cohabiting"
@@ -550,7 +550,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                         <FormControl>
                                             <FormLabel>
                                                 En cas de maladie ou d'accident, j'autorise l'école à appeler
-                                                le SAMU, les pompiers ou un médecin
+                                                le SAMU, les pompiers ou un médecin (Obligatoire)
                                             </FormLabel>
                                             <RadioGroup
                                                 row
@@ -582,7 +582,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                 {/* Emergency contacts */}
                                 <Box>
                                     <Typography variant="body2" fontWeight={500} mb={1}>
-                                        Personnes à prévenir en cas d'urgence
+                                        Personnes à prévenir en cas d'urgence (Obligatoire)
                                     </Typography>
                                     <Stack spacing={1}>
                                         {emergencyFields.map((item, index) => (
@@ -591,14 +591,14 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                                     control={control}
                                                     name={`emergency_contacts.${index}.name`}
                                                     render={({ field }) => (
-                                                        <TextField label="Nom / Prénom" size="small" {...field} />
+                                                        <TextField label="Nom / Prénom (Obligatoire)" size="small" {...field} />
                                                     )}
                                                 />
                                                 <Controller
                                                     control={control}
                                                     name={`emergency_contacts.${index}.phone`}
                                                     render={({ field }) => (
-                                                        <TextField label="Téléphone" size="small" {...field} />
+                                                        <TextField label="Téléphone (Obligatoire)" size="small" {...field} />
                                                     )}
                                                 />
                                                 <Controller
@@ -650,7 +650,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                             <FormControl>
                                                 <FormLabel>
                                                     J'autorise mon enfant à participer à toutes les sorties
-                                                    organisées par les enseignants
+                                                    organisées par les enseignants (Obligatoire)
                                                 </FormLabel>
                                                 <RadioGroup
                                                     row
@@ -668,7 +668,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                         name="doctor_name_phone"
                                         render={({ field }) => (
                                             <TextField
-                                                label="Médecin traitant (nom et numéro)"
+                                                label="Médecin traitant (nom et numéro) (Obligatoire)"
                                                 fullWidth
                                                 size="small"
                                                 sx={{ mt: 1 }}
@@ -693,7 +693,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                             <FormControl>
                                                 <FormLabel>
                                                     J'autorise l'école Calandreta et l'association Festa d'Oc à
-                                                    photographier/filmer mon enfant (presse, site internet, plaquettes…)
+                                                    photographier/filmer mon enfant (presse, site internet, plaquettes…) (Obligatoire)
                                                 </FormLabel>
                                                 <RadioGroup
                                                     row
@@ -797,7 +797,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                     name="vaccination_document"
                                     render={({ field: { onChange, value } }) => (
                                         <FileUploadButton
-                                            label="Carnet de santé / attestation vaccinale"
+                                            label="Carnet de santé / attestation vaccinale (Obligatoire)"
                                             value={value as File | undefined}
                                             onChange={onChange}
                                             error={!!errors.vaccination_document}
@@ -812,7 +812,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                     name="insurance_document"
                                     render={({ field: { onChange, value } }) => (
                                         <FileUploadButton
-                                            label="Attestation d'assurance (RC + dommage corporel)"
+                                            label="Attestation d'assurance (RC + dommage corporel) (Obligatoire)"
                                             value={value as File | undefined}
                                             onChange={onChange}
                                             error={!!errors.insurance_document}
@@ -910,7 +910,7 @@ export function RegistrationForm({ registrationId, initialData, documentUrls }: 
                                                     onChange={(e) => field.onChange(e.target.checked)}
                                                 />
                                             }
-                                            label="Lu et approuvé – j'accepte la Charte Calandreta et le règlement intérieur"
+                                            label="Lu et approuvé – j'accepte la Charte Calandreta et le règlement intérieur (Obligatoire)"
                                         />
                                     )}
                                 />
