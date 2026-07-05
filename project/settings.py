@@ -96,6 +96,35 @@ WSGI_APPLICATION = 'project.wsgi.application'
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
 
+# ── Logs donnéesdonnées ───────────────────────────────────────────────────────
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'loggers': {
+#        'django': {
+#            'handlers': ['console'],
+#            'level': 'WARNING',
+#            'propagate': True,
+#        },
+        'rest_api': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+        'registration': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+    },
+}
+
 # ── Base de données ───────────────────────────────────────────────────────────
 if os.environ.get('USE_SQLITE', 'False') == 'True':
     DATABASES = {
