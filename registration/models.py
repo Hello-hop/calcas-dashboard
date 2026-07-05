@@ -67,7 +67,7 @@ class LegalRepresentative(models.Model):
 class Pupil(models.Model):
     firstname = models.CharField(max_length=100, verbose_name="Prénom")
     lastname = models.CharField(max_length=100, verbose_name="Nom")
-    birth_date = models.DateField(verbose_name="Date de naissance")
+    birth_date = models.DateField(verbose_name="Date de naissance", null=True, blank=True)
     birth_place = models.CharField(max_length=200, verbose_name="Lieu de naissance", null=True, blank=True)
     postal_code = models.CharField(max_length=10, verbose_name="Code postal", null=True, blank=True)
     nationality = models.CharField(max_length=100, verbose_name="Nationalité", null=True, blank=True)

@@ -1,0 +1,41 @@
+{
+  "contacts": [
+    {
+      "enfants": [
+        { "prenom": "Jean", "nom": "DUPONT" }
+      ],
+      "mere": {
+        "prenom": "Marie",
+        "nom": "DUPONT",
+        "tel": "06.01.02.03.04",
+        "email": "marie.dupont@example.com",
+        "adresse": "1 rue des Lilas, 75001 Paris"
+      },
+      "pere": {
+        "prenom": "Paul",
+        "nom": "DUPONT",
+        "tel": "06.05.06.07.08",
+        "email": "paul.dupont@example.com"
+      }
+    },
+    {
+      "enfants": [
+        { "prenom": "Lucas", "nom": "MARTIN" },
+        { "prenom": "Léa", "nom": "MARTIN" }
+      ],
+      "mere": {
+        "prenom": "Sophie",
+        "nom": "MARTIN",
+        "tel": "07.12.34.56.78",
+        "email": "sophie.martin@test.fr",
+        "adresse": "12 avenue de la République, 69002 Lyon"
+      },
+      "pere": {
+        "prenom": "Marc",
+        "nom": "MARTIN",
+        "tel": "07.87.65.43.21",
+        "email": "marc.martin@test.fr"
+      }
+    }
+  ]
+}
