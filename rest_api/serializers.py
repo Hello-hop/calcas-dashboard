@@ -326,7 +326,7 @@ class RegistrationListItemSerializer(serializers.ModelSerializer):
             bool(pupil.address),
             bool(pupil.family_situation),
             # Documents
-            bool(obj.document),
+            #bool(obj.document), // Certificat de naissance/Livret de famille facultatif
             bool(obj.vaccination_document),
             bool(obj.insurance_document),
             # Fiche sanitaire
@@ -350,7 +350,9 @@ class RegistrationListItemSerializer(serializers.ModelSerializer):
                 for plr in pupil.pupillegalrepresentative_set.all()
             ),
         ]
-        return round(sum(criteria) * 100 / len(criteria))
+        percentage = round(sum(criteria) * 100 / len(criteria))
+        logger.info("Pupil \"%s %s\" progress : %s %0.0f%%", pupil.firstname, pupil.lastname, criteria, percentage)
+        return percentage
 
 
 class RegistrationFileUpdateSerializer(serializers.Serializer):
