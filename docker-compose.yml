@@ -34,7 +34,7 @@ services:
 
   frontend:
     build: ./apps_js/calcas-dashboard
-    image: calcas-dashboard-backend:latest
+    image: calcas-dashboard-frontend:latest
     restart: unless-stopped
     ports:
       - "${DEFAULT_PORT:-80}:80"
